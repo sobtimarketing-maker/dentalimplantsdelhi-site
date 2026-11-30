@@ -1,7 +1,8 @@
-/* Visitors who arrive from a Google ad see the clinic's Google-ad phone line
-   (83682 22098), so the front desk can count ad calls. Everyone else, and
-   every search engine, sees the usual number (87449 85976). The WhatsApp
-   number never changes; only its opening line says "I saw your Google ad."
+/* Visitors who arrive from a Google ad see the clinic's Google-ad line
+   (83682 22098) for both calls and WhatsApp, so the front desk can count
+   ad leads. Their WhatsApp message also opens with "I saw your Google ad."
+   Everyone else, and every search engine, sees the usual numbers
+   (call 87449 85976, WhatsApp 80767 77307).
    The only thing stored is the time of the ad visit, kept for 7 days. */
 (function () {
   var KEY = 'sdc_ad_visit';
@@ -22,9 +23,28 @@
     }
   }
 
-  var NUM = /87449([\s -]?)85976/g;
+  var SEP = '([\\s\u00a0-]?)';
+  var NUM = new RegExp('(?:87449' + SEP + '85976|80767' + SEP + '77307)', 'g');
   function swapText(s) {
-    return s.replace(NUM, '83682$122098');
+    return s.replace(NUM, function (m, a, b) {
+      return '83682' + (a !== undefined ? a : b) + '22098';
+    });
+  }
+
+  var AD_LINE = 'I%20saw%20your%20Google%20ad.';
+  function swapWhatsApp(h) {
+    h = h.replace('wa.me/918076777307', 'wa.me/918368222098');
+    h = h.replace('I%20found%20you%20on%20Google.', AD_LINE);
+    if (h.indexOf(AD_LINE) === -1) {
+      if (h.indexOf('text=Hi%2C%20') !== -1) {
+        h = h.replace('text=Hi%2C%20', 'text=Hi%2C%20' + AD_LINE + '%20');
+      } else if (h.indexOf('text=') !== -1) {
+        h = h.replace('text=', 'text=' + AD_LINE + '%20');
+      } else {
+        h += (h.indexOf('?') === -1 ? '?' : '&') + 'text=Hi%2C%20' + AD_LINE;
+      }
+    }
+    return h;
   }
 
   function apply() {
@@ -35,7 +55,7 @@
       if (h.indexOf('tel:') === 0 && h.replace(/\D/g, '').slice(-10) === '8744985976') {
         a.setAttribute('href', 'tel:+918368222098');
       } else if (h.indexOf('wa.me/') !== -1) {
-        a.setAttribute('href', h.replace('I%20found%20you%20on%20Google.', 'I%20saw%20your%20Google%20ad.'));
+        a.setAttribute('href', swapWhatsApp(h));
       }
     }
     var labelled = document.querySelectorAll('[aria-label], [title]');
