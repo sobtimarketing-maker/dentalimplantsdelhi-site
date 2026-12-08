@@ -392,7 +392,7 @@ def other_areas(skip):
 def area_page(a):
     url = f"{SITE}/dental-implants-{a['slug']}/"
     short = a.get("short", a["name"])
-    title = f"Dental Implants near {a['name']}: Rajouri Garden Clinic | Dr Pushkar Sobti"
+    title = f"Dental Implants near {a['name']} | Dr Pushkar Sobti, Implantologist"
     desc = (f"Dental implants for patients from {a['name']}, at Dr Sobti's Dental Care, Rajouri Garden: {a['road']} by road "
             f"({a['drive']} by car), {a['metro']}. CBCT-planned guided implants and full mouth teeth with Dr Pushkar Sobti.")
     msg = wa(f"Hi, I live in {short}. I would like to ask about dental implants.")
@@ -430,7 +430,7 @@ def area_page(a):
   <p class="cta"><a class="btn" href="{msg}">Message us on WhatsApp</a> <a class="btn alt" href="{CALL}">Call 87449 85976</a></p>
 
   <h2>Getting to the clinic from {e(short)}</h2>
-  <p>There is one clinic: Dr Sobti's Dental Care, J 12/26, First Floor, Rajouri Garden (above Rajmandir), New Delhi 110027, a short walk from Rajouri Garden metro station where the Blue and Pink lines meet. There is no branch in {e(short)}.</p>
+  <p>There is one clinic: Dr Sobti's Dental Care, J 12/26, First Floor, Rajouri Garden (above Rajmandir), New Delhi 110027, a short walk from Rajouri Garden metro station where the Blue and Pink lines meet. There is no branch in {e(short)}. Everything about the clinic itself is on our main page for <a href="/">dental implants in Rajouri Garden</a>.</p>
   <ul class="rows">{routes}</ul>
   <p class="label">Drive times read from Google Maps on Saturday 28 November 2026, early afternoon. Evenings take longer.</p>
 
