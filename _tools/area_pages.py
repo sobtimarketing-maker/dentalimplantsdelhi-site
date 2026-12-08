@@ -392,7 +392,7 @@ def other_areas(skip):
 def area_page(a):
     url = f"{SITE}/dental-implants-{a['slug']}/"
     short = a.get("short", a["name"])
-    title = f"Dental Implants near {a['name']} | Dr Pushkar Sobti, Implantologist"
+    title = f"Dental Implants near {a['name']} | Dr Pushkar Sobti"
     desc = (f"Dental implants for patients from {a['name']}, at Dr Sobti's Dental Care, Rajouri Garden: {a['road']} by road "
             f"({a['drive']} by car), {a['metro']}. CBCT-planned guided implants and full mouth teeth with Dr Pushkar Sobti.")
     msg = wa(f"Hi, I live in {short}. I would like to ask about dental implants.")
@@ -459,7 +459,7 @@ def area_page(a):
 
 def index_page():
     url = f"{SITE}/dental-implants-west-delhi/"
-    title = "Dental Implants in West Delhi: Travel Guide by Area | Dr Pushkar Sobti"
+    title = "Dental Implants in West Delhi: Travel Guide by Area | Dr Sobti"
     desc = ("Dental implants in West Delhi at Dr Sobti's Dental Care, Rajouri Garden: road distance, drive time and metro route from "
             "Janakpuri, Vikaspuri, Paschim Vihar, Tilak Nagar, Moti Nagar, Punjabi Bagh, Pitampura, Rohini, Dwarka and Karol Bagh.")
     msg = wa("Hi, I would like to ask about dental implants. I live in: ")
