@@ -44,6 +44,9 @@ jobs:
           redirect home /
           redirect blog /#blog
           redirect immediate-dental-implants-delhi /videos/#v-LQ7iloK2d2s
+          # Two old addresses Search Console reports as 404 (clinic marketing room plan, 30 Dec 2026).
+          redirect cheap-dental-implant-quotes-delhi /blog/cheap-dental-implant-quotes/
+          redirect dental-implant-costdelhi /dental-implant-cost-delhi/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
