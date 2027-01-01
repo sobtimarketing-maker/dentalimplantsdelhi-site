@@ -470,11 +470,11 @@ form.wa-form .wa-form-small { grid-column: 1 / -1; margin: 0; font-size: .85rem;
         <h2>The Implant Story</h2>
         <p>A new chapter every other day. The story starts with what an implant is and why teeth matter, walks through our clinic and a real implant day, and ends with the advanced cases and the future of the field. Read it in order.</p>
         <article class="featured" id="latest-post">
-          <span class="label">Latest · Chapter 6 · Post 33 · Sat 09 Jan 2027</span>
-          <h3>What is an implant healing cap?</h3>
+          <span class="label">Latest · Chapter 6 · Post 36 · Fri 15 Jan 2027</span>
+          <h3>Dental implant failure: the signs to watch for</h3>
           <div class="body">
-            <p>The small metal cap on your gum after surgery: what it does, how to clean it, and what to do if it comes loose.</p>
-            <p><a href="blog/implant-healing-cap/">Read the post</a> · <a href="blog/why-i-became-an-implant-dentist/">Start from post 1</a></p>
+            <p>The early and late signs that an implant needs a check, and what can be done.</p>
+            <p><a href="blog/dental-implant-failure-signs/">Read the post</a> · <a href="blog/why-i-became-an-implant-dentist/">Start from post 1</a></p>
           </div>
         </article>
         <div class="chapters" id="chapters"></div>
@@ -553,7 +553,8 @@ form.wa-form .wa-form-small { grid-column: 1 / -1; margin: 0; font-size: .85rem;
 
 <script>
 (function () {
-  var start = new Date(2026, 9, 20); // Tue 20 Oct 2026, then every 2 days
+  var start = new Date(2026, 9, 20); // Tue 20 Oct 2026, then every 2 days to post 25 (7 Dec)
+  var resume = new Date(2026, 11, 26); // series resumed Sat 26 Dec 2026 with post 26, every 2 days
   var chapters = [
     ["Chapter 1", "Meet the implant", [
       "The patient who made me an implant dentist",
@@ -589,10 +590,17 @@ form.wa-form .wa-form-small { grid-column: 1 / -1; margin: 0; font-size: .85rem;
       "Same-day teeth on implants: when it works",
       "How to choose an implant dentist in Delhi",
       "The first month after an implant",
-      "Swapping dentures for implants in your 70s and 80s"]]
+      "Swapping dentures for implants in your 70s and 80s"]],
+    ["Chapter 6", "Living with your implant", [
+      "How long do dental implants last?",
+      "Implant after tooth extraction: how long to wait",
+      "What is an implant healing cap?",
+      "Implant crown fitting: what happens on the day",
+      "Will I have a gap? Temporary teeth while an implant heals",
+      "Dental implant failure: the signs to watch for"]]
   ];
   // Posts that are actually live; add each one when it is published
-  var live = { 1: "blog/why-i-became-an-implant-dentist/", 2: "blog/what-is-a-dental-implant/", 3: "blog/what-happens-when-you-lose-a-tooth/", 4: "blog/dental-implant-vs-bridge-vs-denture/", 5: "blog/who-can-get-dental-implants/", 6: "blog/dental-implant-myths/", 7: "blog/dental-implant-clinic-tour/", 8: "blog/dental-implant-consultation/", 9: "blog/cbct-scan-for-dental-implants/", 10: "blog/intraoral-scanner-digital-impressions/", 11: "blog/digital-implant-planning/", 12: "blog/single-tooth-implant-cost-india/", 13: "blog/basal-implants-cost/", 14: "blog/all-on-4-cost-india/", 15: "blog/implant-brands-osstem-hiossen-nobel/", 16: "blog/full-mouth-dental-implants/", 17: "blog/cheap-dental-implant-quotes/", 18: "blog/loose-denture-implants/", 19: "blog/full-arch-teeth-materials/", 20: "blog/bone-graft-dental-implants/", 21: "blog/implant-or-root-canal/", 22: "blog/dentures-to-fixed-implant-teeth/", 23: "blog/implant-visits-rajouri-garden/", 24: "blog/smoking-and-full-mouth-implants/", 25: "blog/dental-implants-delhi-from-abroad/", 26: "blog/zygomatic-pterygoid-implants/", 27: "blog/same-day-teeth-on-implants/", 28: "blog/choose-implant-dentist-delhi/", 29: "blog/implant-aftercare-first-month/", 30: "blog/dentures-to-implants-seniors/", 31: "blog/how-long-do-dental-implants-last/", 32: "blog/implant-after-tooth-extraction-wait/", 33: "blog/implant-healing-cap/" };
+  var live = { 1: "blog/why-i-became-an-implant-dentist/", 2: "blog/what-is-a-dental-implant/", 3: "blog/what-happens-when-you-lose-a-tooth/", 4: "blog/dental-implant-vs-bridge-vs-denture/", 5: "blog/who-can-get-dental-implants/", 6: "blog/dental-implant-myths/", 7: "blog/dental-implant-clinic-tour/", 8: "blog/dental-implant-consultation/", 9: "blog/cbct-scan-for-dental-implants/", 10: "blog/intraoral-scanner-digital-impressions/", 11: "blog/digital-implant-planning/", 12: "blog/single-tooth-implant-cost-india/", 13: "blog/basal-implants-cost/", 14: "blog/all-on-4-cost-india/", 15: "blog/implant-brands-osstem-hiossen-nobel/", 16: "blog/full-mouth-dental-implants/", 17: "blog/cheap-dental-implant-quotes/", 18: "blog/loose-denture-implants/", 19: "blog/full-arch-teeth-materials/", 20: "blog/bone-graft-dental-implants/", 21: "blog/implant-or-root-canal/", 22: "blog/dentures-to-fixed-implant-teeth/", 23: "blog/implant-visits-rajouri-garden/", 24: "blog/smoking-and-full-mouth-implants/", 25: "blog/dental-implants-delhi-from-abroad/", 26: "blog/zygomatic-pterygoid-implants/", 27: "blog/same-day-teeth-on-implants/", 28: "blog/choose-implant-dentist-delhi/", 29: "blog/implant-aftercare-first-month/", 30: "blog/dentures-to-implants-seniors/", 31: "blog/how-long-do-dental-implants-last/", 32: "blog/implant-after-tooth-extraction-wait/", 33: "blog/implant-healing-cap/", 34: "blog/implant-crown-fitting/", 35: "blog/temporary-tooth-while-implant-heals/", 36: "blog/dental-implant-failure-signs/" };
   var today = new Date(); today.setHours(0,0,0,0);
   var fmt = function (d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }); };
   var root = document.getElementById("chapters");
@@ -604,7 +612,8 @@ form.wa-form .wa-form-small { grid-column: 1 / -1; margin: 0; font-size: .85rem;
     h.firstChild.textContent = c[0]; h.lastChild.textContent = c[1];
     var ul = document.createElement("ul"); ul.className = "posts";
     c[2].forEach(function (t) {
-      var d = new Date(start); d.setDate(start.getDate() + 2 * n); n++;
+      var d = n < 25 ? new Date(start) : new Date(resume);
+      d.setDate(d.getDate() + 2 * (n < 25 ? n : n - 25)); n++;
       var li = document.createElement("li");
       var st = live[n] ? "Published" : "Upcoming";
       if (!live[n] && !nextMarked) { st = d.getTime() === today.getTime() ? "Today" : "Next"; li.className = "next"; nextMarked = true; }
